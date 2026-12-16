@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F5F3EE">
+<meta name="referrer" content="no-referrer">
+<title>HavenCore notifications</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  :root { --canvas: #F5F3EE; --surface: #FFFFFF; --fill: #ECE8DF; --ink: #25211C; --ink-2: #655E53; --accent: #A9502B; --ok: #2E6A40; --bad: #B42F24; }
+  @media (prefers-color-scheme: dark) { :root { --canvas: #0F0E0C; --surface: #2A2622; --fill: #433D37; --ink: #F2EDE6; --ink-2: #C3BAAD; --accent: #B85A32; --ok: #7CC18F; --bad: #F08A80; } .mark { filter: invert(1) hue-rotate(180deg); } }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: var(--canvas); color: var(--ink); font: 16px/1.45 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    display: flex; align-items: center; justify-content: center; padding: 24px 16px; }
+  main { width: 100%; max-width: 380px; text-align: center; }
+  .mark { height: 26px; margin: 0 auto 28px; display: block; }
+  .card { background: var(--surface); border-radius: 20px; padding: 28px 20px 22px; }
+  h1 { font-size: 20px; margin: 0 0 6px; }
+  p { margin: 0 0 18px; color: var(--ink-2); }
+  button, .btn { display: block; width: 100%; height: 52px; border: 0; border-radius: 14px; background: var(--accent); color: #fff; font: 600 16px system-ui, sans-serif; cursor: pointer; text-decoration: none; line-height: 52px; }
+  button.quiet, .btn.quiet { background: var(--fill); color: var(--ink); margin-top: 10px; }
+  button:disabled { opacity: .6; }
+  .state { margin: 16px 0 0; font-weight: 600; }
+  .state.ok { color: var(--ok); } .state.bad { color: var(--bad); }
+  .steps { text-align: left; color: var(--ink-2); margin: 0 0 18px; padding-left: 20px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <img class="mark" src="wordmark.svg" alt="HavenCore">
+  <div class="card">
+    <h1 id="title">Phone notifications</h1>
+    <p id="lead">Get HavenCore notifications on this phone, even when the app is closed.</p>
+    <ol class="steps" id="ios" hidden>
+      <li>Tap Share, then <b>Add to Home Screen</b>.</li>
+      <li>Open HavenCore notifications from your Home Screen.</li>
+      <li>Tap <b>Turn on</b> there.</li>
+    </ol>
+    <button id="on" type="button">Turn on</button>
+    <a class="btn quiet" id="open" hidden>Open HavenCore</a>
+    <button class="quiet" id="off" type="button" hidden>Turn off on this phone</button>
+    <div class="state" id="state" role="status" aria-live="polite"></div>
+  </div>
+</main>
+<script src="page.js"></script>
+</body>
+</html>
