@@ -13,7 +13,7 @@ self.addEventListener('activate', function (e) { e.waitUntil(self.clients.claim(
 self.addEventListener('push', function (event) {
   event.waitUntil(readCfg().then(function (cfg) {
     var fallback = function () {
-      return self.registration.showNotification('HavenCore', { body: 'You have something new.', icon: 'icon-192.png', badge: 'badge-96.png', tag: 'hc-new', data: { app: cfg.app || '' } });
+      return self.registration.showNotification('HavenCore', { body: cfg.lang === 'sw' ? 'Una arifa mpya.' : 'You have something new.', icon: 'icon-192.png', badge: 'badge-96.png', tag: 'hc-new', data: { app: cfg.app || '' } });
     };
     if (!cfg.t || !cfg.api) return fallback();
     return fetch(cfg.api + (cfg.api.indexOf('?') >= 0 ? '&' : '?') + 'push=feed&t=' + encodeURIComponent(cfg.t))
